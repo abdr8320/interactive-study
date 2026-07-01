@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission: Eco-Explorer 🍃</title>
+    <!-- Tailwind CSS untuk Styling Cepat & Bagus -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Animate.css untuk Animasi Instan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-100 min-h-screen font-sans text-gray-800">
+
+    <!-- Navigasi Kembali -->
+    <div class="max-w-4xl mx-auto pt-6 px-4">
+        <a href="index.html" class="group inline-flex items-center gap-2 text-sm font-bold text-emerald-700 bg-white px-4 py-2 rounded-full shadow hover:shadow-lg transition-all duration-300 hover:-translate-x-1 animate__animated animate__fadeInLeft cursor-pointer">
+            <span class="text-lg transition-transform duration-300 group-hover:-translate-x-1">&larr;</span> Kembali ke Menu
+        </a>
+    </div>
+
+    <!-- Header / Progress Bar -->
+    <header class="max-w-4xl mx-auto pt-4 px-4">
+        <div class="bg-white rounded-2xl p-4 shadow-md flex justify-between items-center animate__animated animate__fadeInDown">
+            <div>
+                <h1 class="text-xl font-bold text-emerald-700 flex items-center gap-2">
+                    🕵️‍♂️ Mission: Eco-Explorer
+                </h1>
+                <p class="text-xs text-gray-500">Misi 1: Menguak Rahasia Makhluk Hidup</p>
+            </div>
+            <!-- Progress Bar Gamifikasi -->
+            <div class="w-40 bg-gray-200 h-3 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-emerald-500 h-full w-0 transition-all duration-500 ease-out"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 mt-8 grid md:grid-cols-3 gap-6">
+        
+        <!-- Kolom Kiri: Target yang Harus Ditebak -->
+        <div class="md:col-span-1 flex flex-col gap-4">
+            <h2 class="text-sm font-semibold text-emerald-800 uppercase tracking-wider">Pilih Objek:</h2>
+            
+            <button onclick="pilihObjek('kucing')" id="btn-kucing" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition border-2 border-transparent active:scale-95 text-left flex items-center gap-4 cursor-pointer">
+                <span class="text-3xl">🐱</span>
+                <div>
+                    <h3 class="font-bold">Moli si Kucing</h3>
+                    <p class="text-xs text-gray-400">Status: Belum Diperiksa</p>
+                </div>
+            </button>
+
+            <button onclick="pilihObjek('tanaman')" id="btn-tanaman" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition border-2 border-transparent active:scale-95 text-left flex items-center gap-4 cursor-pointer">
+                <span class="text-3xl">🌱</span>
+                <div>
+                    <h3 class="font-bold">Pohon Cabai</h3>
+                    <p class="text-xs text-gray-400">Status: Belum Diperiksa</p>
+                </div>
+            </button>
+
+            <button onclick="pilihObjek('batu')" id="btn-batu" class="bg-white p-4 rounded-xl shadow hover:shadow-md transition border-2 border-transparent active:scale-95 text-left flex items-center gap-4 cursor-pointer">
+                <span class="text-3xl">🪨</span>
+                <div>
+                    <h3 class="font-bold">Batu Kali</h3>
+                    <p class="text-xs text-gray-400">Status: Belum Diperiksa</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Kolom Kanan: Lab Pengujian (Interaktif) -->
+        <div class="md:col-span-2 bg-white rounded-2xl p-6 shadow-md min-h-[350px] flex flex-col justify-between relative overflow-hidden">
+            
+            <!-- Layar Detektif Standby -->
+            <div id="lab-placeholder" class="flex flex-col items-center justify-center my-auto text-center">
+                <span class="text-5xl animate__animated animate__pulse animate__infinite text-gray-300 mb-4">🔬</span>
+                <p class="text-gray-500 font-medium">Silakan pilih objek di sebelah kiri untuk mulai menguji di Laboratorium!</p>
+            </div>
+
+            <!-- Area Pengujian Aktif -->
+            <div id="lab-active" class="hidden flex-col items-center justify-between h-full">
+                <div class="text-center">
+                    <span id="lab-emoji" class="text-7xl block mb-2 animate__animated"></span>
+                    <h2 id="lab-title" class="text-xl font-bold text-gray-700"></h2>
+                </div>
+
+                <!-- Pertanyaan / Ciri -->
+                <div class="w-full text-center my-6">
+                    <p class="text-sm text-gray-500 mb-3">Manakah ciri yang paling tepat untuk objek ini?</p>
+                    <div id="opsi-container" class="grid grid-cols-2 gap-3">
+                        <!-- Opsi pilihan bakal di-generate pake JS -->
+                    </div>
+                </div>
+
+                <!-- Feedback Text -->
+                <div id="feedback" class="text-center font-semibold text-sm h-6"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Selebrasi Akhir (Canvas-Confetti Alternatif pake CSS) -->
+    <div id="modal-selesai" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl animate__animated animate__bounceIn">
+            <span class="text-6xl block mb-4 animate__animated animate__tada animate__slower animate__infinite">🏆</span>
+            <h2 class="text-2xl font-bold text-emerald-700 mb-2">Misi Berhasil!</h2>
+            <p class="text-gray-600 text-sm mb-6">Hebat! Kamu sudah berhasil membedakan makhluk hidup dan benda mati seperti detektif handal!</p>
+            <div class="flex flex-col gap-2">
+                <a href="bab2.html" class="group bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-6 rounded-xl transition w-full cursor-pointer flex items-center justify-center gap-2 animate__animated animate__pulse animate__infinite animate__slower">
+                    Lanjut ke Misi 2 <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                </a>
+                <button onclick="resetGame()" class="text-gray-400 hover:text-emerald-600 text-xs font-semibold py-2 transition cursor-pointer underline">
+                    Main Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logika Game JavaScript -->
+    <script>
+        // Database Materi (Statis)
+        const databaseObjek = {
+            kucing: {
+                title: "Moli si Kucing",
+                emoji: "🐱",
+                opsi: [
+                    { teks: "💨 Bernapas & Bergerak", benar: true },
+                    { teks: "🤫 Diam Selamanya", benar: false }
+                ],
+                feedbackBenar: "Betul! Kucing itu bernapas dan aktif bergerak, artinya dia Makhluk Hidup! 🐾",
+                feedbackSalah: "Loh, masa kucing diam aja? Kucing kan suka ngejar tikus! 😹"
+            },
+            tanaman: {
+                title: "Pohon Cabai",
+                emoji: "🌱",
+                opsi: [
+                    { teks: "🧱 Tidak Butuh Air", benar: false },
+                    { teks: "☀️ Tumbuh & Butuh Cahaya", benar: true }
+                ],
+                feedbackBenar: "Keren! Tanaman itu tumbuh tinggi dan butuh matahari buat masak makanan! ☀️",
+                feedbackSalah: "Gak pas! Kalau tanaman gak dikasih air, nanti layu dan mati loh! 🍂"
+            },
+            batu: {
+                title: "Batu Kali",
+                emoji: "🪨",
+                opsi: [
+                    { teks: "🥩 Memerlukan Makanan", benar: false },
+                    { teks: "🤐 Tidak Bernapas & Diam", benar: true }
+                ],
+                feedbackBenar: "Tepat sekali! Batu tidak bernapas dan tidak tumbuh, jadi batu adalah Benda Mati! 🛑",
+                feedbackSalah: "Waduh! Sejak kapan batu kali bisa laper dan makan sate? 🍢"
+            }
+        };
+
+        let objekTerpilih = null;
+        let suksesList = new Set(); // Nyimpen daftar objek yang berhasil ditebak
+
+        function pilihObjek(key) {
+            objekTerpilih = databaseObjek[key];
+            
+            // Atur highlight border tombol yang dipilih
+            ['kucing', 'tanaman', 'batu'].forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                if (k === key) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-50');
+                }
+            });
+
+            // Ganti Tampilan Lab
+            document.getElementById('lab-placeholder').classList.add('hidden');
+            document.getElementById('lab-active').classList.remove('hidden');
+            document.getElementById('lab-active').classList.add('animate__animated', 'animate__fadeIn');
+
+            // Isi Data Objek ke Lab
+            document.getElementById('lab-emoji').innerText = objekTerpilih.emoji;
+            document.getElementById('lab-emoji').className = "text-7xl block mb-2 animate__animated animate__bounceIn";
+            document.getElementById('lab-title').innerText = objekTerpilih.title;
+            document.getElementById('feedback').innerText = ""; // Reset feedback
+
+            // Generate Opsi Jawaban
+            const opsiContainer = document.getElementById('opsi-container');
+            opsiContainer.innerHTML = '';
+            
+            objekTerpilih.opsi.forEach(opt => {
+                const btnOpsi = document.createElement('button');
+                btnOpsi.innerText = opt.teks;
+                btnOpsi.className = "bg-gray-100 hover:bg-emerald-500 hover:text-white p-3 rounded-xl font-medium transition active:scale-95 cursor-pointer text-sm shadow-sm";
+                btnOpsi.onclick = () => cekJawaban(opt.benar, key, btnOpsi);
+                opsiContainer.appendChild(btnOpsi);
+            });
+        }
+
+        function cekJawaban(isBenar, key, element) {
+            const feedbackBox = document.getElementById('feedback');
+            const targetBtn = document.getElementById(`btn-${key}`);
+            
+            if (isBenar) {
+                feedbackBox.innerText = objekTerpilih.feedbackBenar;
+                feedbackBox.className = "text-center font-semibold text-sm text-emerald-600 animate__animated animate__headShake";
+                
+                // Update status tombol list kiri
+                targetBtn.querySelector('p').innerText = "Status: Berhasil! ✅";
+                targetBtn.querySelector('p').className = "text-xs text-emerald-600 font-medium";
+                
+                suksesList.add(key);
+                updateProgress();
+            } else {
+                feedbackBox.innerText = objekTerpilled = objekTerpilih.feedbackSalah;
+                feedbackBox.className = "text-center font-semibold text-sm text-red-500 animate__animated animate__shakeX";
+            }
+        }
+
+        function updateProgress() {
+            const total = Object.keys(databaseObjek).length;
+            const selesai = suksesList.size;
+            const persen = (selesai / total) * 100;
+            
+            document.getElementById('progressBar').style.width = `${persen}%`;
+
+            // Kalau semua objek sukses ditebak, munculin modal tamat!
+            if (selesai === total) {
+                setTimeout(() => {
+                    document.getElementById('modal-selesai').classList.remove('hidden');
+                    document.getElementById('modal-selesai').classList.add('flex');
+                }, 1200);
+            }
+        }
+
+        function resetGame() {
+            suksesList.clear();
+            document.getElementById('progressBar').style.width = `0%`;
+            document.getElementById('modal-selesai').classList.add('hidden');
+            document.getElementById('modal-selesai').classList.remove('flex');
+            document.getElementById('lab-placeholder').classList.remove('hidden');
+            document.getElementById('lab-active').classList.add('hidden');
+            
+            ['kucing', 'tanaman', 'batu'].forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                btn.classList.remove('border-emerald-500', 'bg-emerald-50');
+                btn.querySelector('p').innerText = "Status: Belum Diperiksa";
+                btn.querySelector('p').className = "text-xs text-gray-400";
+            });
+        }
+    </script>
+</body>
+</html>
