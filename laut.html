@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Deep Dive Simulator 🤿</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* Animasi berenang/melayang di dalam air */
+        .berenang-lambat {
+            animation: berenang 4s ease-in-out infinite;
+        }
+        .berenang-cepat {
+            animation: berenang 2.5s ease-in-out infinite;
+        }
+        @keyframes berenang {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        /* Efek lampu berkedip untuk ikan laut dalam */
+        .lampu-kedip {
+            animation: kedip 1.5s ease-in-out infinite;
+        }
+        @keyframes kedip {
+            0%, 100% { opacity: 0.3; filter: drop-shadow(0 0 2px #fde047); }
+            50% { opacity: 1; filter: drop-shadow(0 0 15px #fde047); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 font-sans text-white antialiased selection:bg-blue-500">
+
+    <!-- Tombol Kembali ke Menu Utama Fixed di Atas -->
+    <div class="fixed top-4 left-4 z-50">
+        <a href="index.html" class="bg-white/20 backdrop-blur-md hover:bg-white/40 text-white font-bold py-2 px-4 rounded-xl transition text-xs flex items-center gap-2 shadow-md border border-white/20 cursor-pointer">
+            &larr; Menu Utama
+        </a>
+    </div>
+
+    <!-- Indikator Kedalaman Fixed di Kanan -->
+    <div class="fixed top-4 right-4 z-50 bg-black/40 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-right">
+        <p class="text-[10px] text-blue-300 font-bold uppercase tracking-wider">Kedalaman Kapal Selam</p>
+        <p id="kedalaman-txt" class="text-xl font-black text-yellow-400">0 METER</p>
+    </div>
+
+    <!-- ================= ZONA 1: SUNLIT ZONE ================= -->
+    <section id="zona-sunlit" class="min-h-screen bg-gradient-to-b from-sky-400 via-blue-400 to-blue-600 relative flex flex-col justify-between p-8 pt-20">
+        <div class="max-w-2xl mx-auto text-center mt-10 animate__animated animate__fadeInDown">
+            <span class="text-5xl block mb-2">☀️</span>
+            <h1 class="text-3xl font-black uppercase tracking-tight">1. Sunlit Zone (Zona Terang)</h1>
+            <p class="text-sm text-blue-100 mt-2">Kedalaman: 0 - 200 Meter. Zona ini dapet limpahan cahaya matahari! Makanya tanaman laut bisa tumbuh subur dan jadi rumah bagi 90% biota laut.</p>
+            <p class="text-xs text-yellow-300 font-bold mt-4 animate__animated animate__pulse animate__infinite">👇 Scroll ke bawah untuk menyelam lebih dalam!</p>
+        </div>
+
+        <!-- Biota Zona 1 -->
+        <div class="max-w-4xl mx-auto w-full grid grid-cols-2 gap-12 my-auto">
+            <!-- Lumba-lumba -->
+            <button onclick="bukaInfo('lumba')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-white/5 p-4 rounded-2xl backdrop-blur-xs hover:bg-white/10">
+                <span class="text-7xl group-hover:animate-bounce transition berenang-lambat">🐬</span>
+                <span class="mt-2 font-bold text-sm bg-blue-800/80 px-3 py-1 rounded-full">Lumba-Lumba</span>
+            </button>
+            <!-- Penyu -->
+            <button onclick="bukaInfo('penyu')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-white/5 p-4 rounded-2xl backdrop-blur-xs hover:bg-white/10">
+                <span class="text-7xl group-hover:scale-110 transition berenang-cepat">🐢</span>
+                <span class="mt-2 font-bold text-sm bg-blue-800/80 px-3 py-1 rounded-full">Penyu Laut</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= ZONA 2: TWILIGHT ZONE ================= -->
+    <section id="zona-twilight" class="min-h-screen bg-gradient-to-b from-blue-600 via-blue-800 to-blue-950 relative flex flex-col justify-between p-8">
+        <div class="max-w-2xl mx-auto text-center mt-16">
+            <span class="text-5xl block mb-2">🌆</span>
+            <h1 class="text-3xl font-black uppercase tracking-tight text-blue-200">2. Twilight Zone (Zona Remang)</h1>
+            <p class="text-sm text-blue-300 mt-2">Kedalaman: 200 - 1.000 Meter. Cahaya matahari di sini redup banget kayak waktu magrib. Nggak ada tanaman yang bisa tumbuh, dan hewan di sini harus tahan tekanan air tinggi!</p>
+        </div>
+
+        <!-- Biota Zona 2 -->
+        <div class="max-w-4xl mx-auto w-full grid grid-cols-2 gap-12 my-auto">
+            <!-- Gurita -->
+            <button onclick="bukaInfo('gurita')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-white/5 p-4 rounded-2xl backdrop-blur-xs hover:bg-white/10">
+                <span class="text-7xl group-hover:scale-110 transition berenang-cepat">🐙</span>
+                <span class="mt-2 font-bold text-sm bg-blue-900/80 px-3 py-1 rounded-full">Gurita</span>
+            </button>
+            <!-- Hiu -->
+            <button onclick="bukaInfo('hiu')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-white/5 p-4 rounded-2xl backdrop-blur-xs hover:bg-white/10">
+                <span class="text-7xl group-hover:translate-x-4 transition duration-500 berenang-lambat">🦈</span>
+                <span class="mt-2 font-bold text-sm bg-blue-900/80 px-3 py-1 rounded-full">Hiu Martil</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= ZONA 3: MIDNIGHT ZONE ================= -->
+    <section id="zona-midnight" class="min-h-screen bg-gradient-to-b from-blue-950 via-slate-950 to-black relative flex flex-col justify-between p-8">
+        <div class="max-w-2xl mx-auto text-center mt-16">
+            <span class="text-5xl block mb-2">🌌</span>
+            <h1 class="text-3xl font-black uppercase tracking-tight text-purple-300">3. Midnight Zone (Zona Tengah Malam)</h1>
+            <p class="text-sm text-gray-400 mt-2">Kedalaman: 1.000+ Meter. Gelap gulita tanpa cahaya sama sekali! Suhu airnya super dingin mendekati titik beku. Hewan di sini bentuknya aneh-aneh dan punya kemampuan unik.</p>
+        </div>
+
+        <!-- Biota Zona 3 -->
+        <div class="max-w-4xl mx-auto w-full grid grid-cols-2 gap-12 my-auto">
+            <!-- Anglerfish -->
+            <button onclick="bukaInfo('angler')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-slate-900/50 p-4 rounded-2xl border border-white/5 hover:bg-slate-800">
+                <span class="text-7xl group-hover:scale-115 transition duration-300 relative">
+                    <span class="absolute top-0 right-0 text-2xl lampu-kedip">💡</span>🐟
+                </span>
+                <span class="mt-2 font-bold text-sm bg-purple-950 px-3 py-1 rounded-full text-purple-300">Anglerfish</span>
+            </button>
+            <!-- Cumi Raksasa -->
+            <button onclick="bukaInfo('cumi')" class="flex flex-col items-center group cursor-pointer border-none bg-transparent active:scale-95 transition bg-slate-900/50 p-4 rounded-2xl border border-white/5 hover:bg-slate-800">
+                <span class="text-7xl group-hover:animate-pulse transition berenang-lambat">🦑</span>
+                <span class="mt-2 font-bold text-sm bg-purple-950 px-3 py-1 rounded-full text-purple-300">Cumi Raksasa</span>
+            </button>
+        </div>
+
+        <div class="text-center pb-8 text-xs text-gray-600">
+            --- Kamu telah mencapai dasar simulator samudera ---
+        </div>
+    </section>
+
+    <!-- Modal Detail Informasi Pop-up -->
+    <div id="modal-laut" class="fixed inset-0 bg-black/70 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div id="modal-card" class="bg-slate-800 rounded-3xl p-6 max-w-sm w-full border border-white/10 shadow-2xl relative animate__animated">
+            <button onclick="tutupInfo()" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl cursor-pointer">&times;</button>
+            
+            <div class="text-center">
+                <span id="info-emoji" class="text-7xl block mb-4"></span>
+                <h3 id="info-nama" class="text-2xl font-black text-yellow-400 mb-1"></h3>
+                <span id="info-zona" class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-4 bg-blue-500/20 text-blue-300"></span>
+                <p id="info-deskripsi" class="text-sm text-gray-300 leading-relaxed text-left bg-black/20 p-4 rounded-xl border border-white/5"></p>
+            </div>
+
+            <button onclick="tutupInfo()" class="mt-6 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-xl transition cursor-pointer text-sm shadow-lg shadow-blue-600/30">
+                Lanjutkan Penyelaman 🚢
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logika Scroll & Pop-up -->
+    <script>
+        // Real-time kalkulator kedalaman berdasarkan scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            
+            // Konversi persen scroll ke kedalaman fiktif (0 hingga 2000 meter)
+            const kedalamanMaksimum = 2000;
+            const kedalamanSekarang = Math.round(scrollPercent * kedalamanMaksimum);
+            
+            document.getElementById('kedalaman-txt').innerText = `${kedalamanSekarang} METER`;
+        });
+
+        // Database Biota Laut
+        const dataLaut = {
+            lumba: {
+                nama: "Lumba-Lumba",
+                emoji: "🐬",
+                zona: "Sunlit Zone (0-200M)",
+                deskripsi: "Lumba-lumba adalah mamalia laut, artinya mereka bernapas menggunakan paru-paru dan harus sering naik ke permukaan air untuk mengambil oksigen. Mereka berkomunikasi menggunakan sistem sonar super canggih!"
+            },
+            penyu: {
+                nama: "Penyu Laut",
+                emoji: "🐢",
+                zona: "Sunlit Zone (0-200M)",
+                deskripsi: "Penyu laut suka menjelajahi samudra luas. Mereka memakan ubur-ubur, rumput laut, dan kepiting. Penyu memegang peran penting menjaga kesehatan terumbu karang di zona terang ini."
+            },
+            gurita: {
+                nama: "Gurita",
+                emoji: "🐙",
+                zona: "Twilight Zone (200-1000M)",
+                deskripsi: "Gurita di zona remang adalah master menyamar! Mereka bisa mengubah warna dan tekstur kulitnya dalam sekejap agar mirip dengan batu atau lingkungan sekitar demi bersembunyi dari pemangsa."
+            },
+            hiu: {
+                nama: "Hiu Martil",
+                emoji: "🦈",
+                zona: "Twilight Zone (200-1000M)",
+                deskripsi: "Bentuk kepala unik Hiu Martil membantu mereka berbelok di dalam air dengan sangat tajam. Kepala melebar itu juga dipenuhi sensor listrik alami untuk mendeteksi mangsa yang bersembunyi di bawah pasir laut."
+            },
+            angler: {
+                nama: "Anglerfish",
+                emoji: "🐟",
+                zona: "Midnight Zone (1000M+)",
+                deskripsi: "Ikan legendaris laut dalam! Karena di zona ini gelap gulita, Anglerfish betina punya antena bercahaya (Bioluminesensi) di kepalanya. Fungsinya mirip umpan pancing, yaitu untuk menarik perhatian mangsa agar mendekat ke mulutnya yang penuh gigi tajam."
+            },
+            cumi: {
+                nama: "Cumi-Cumi Raksasa",
+                emoji: "🦑",
+                zona: "Midnight Zone (1000M+)",
+                deskripsi: "Hewan misterius yang ukurannya bisa sebesar bus sekolah! Mereka punya mata seukuran bola basket agar bisa menangkap secercah cahaya sekecil apa pun di kegelapan abadi laut dalam."
+            }
+        };
+
+        function bukaInfo(key) {
+            const item = dataLaut[key];
+            document.getElementById('info-emoji').innerText = item.emoji;
+            document.getElementById('info-nama').innerText = item.nama;
+            document.getElementById('info-zona').innerText = item.zona;
+            document.getElementById('info-deskripsi').innerText = item.deskripsi;
+
+            const modal = document.getElementById('modal-laut');
+            const card = document.getElementById('modal-card');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            card.classList.add('animate__jackInTheBox');
+        }
+
+        function tutupInfo() {
+            const modal = document.getElementById('modal-laut');
+            const card = document.getElementById('modal-card');
+            card.classList.remove('animate__jackInTheBox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
